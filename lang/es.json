@@ -167,7 +167,10 @@
       },
       "powerDrained": "{sleight}: {target} pierde {lost} de Vigor.",
       "option": {
-        "kiAttacks": "Resistir ataques Ki"
+        "kiAttacks": "Resistir ataques Ki",
+        "staticBloom": "Static Bloom: enlace inalámbrico",
+        "juryRig": "Jury-Rig: prueba de Hardware",
+        "signalAnalysis": "Signal Analysis"
       },
       "spendRez": "x 1 Sleight de Ki",
       "rollInfection": "Tirar infección de Ki"

@@ -18,7 +18,23 @@
     "strainFamily": "ki",
     "actionType": "complex",
     "duration": "instant",
-    "pushed": false
+    "pushed": false,
+    "landingRule": "query",
+    "query": {
+      "recipient": "async",
+      "rows": [
+        {
+          "kind": "strainFamily",
+          "name": "ki",
+          "tier": 1
+        },
+        {
+          "kind": "trait",
+          "name": "Exsurgent",
+          "tier": 1
+        }
+      ]
+    }
   },
   "folder": "BdL8YvDVmJHwWscq",
   "_stats": {

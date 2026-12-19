@@ -18,7 +18,19 @@
     "strainFamily": "ki",
     "actionType": "",
     "duration": "",
-    "pushed": false
+    "pushed": false,
+    "rollOptions": [
+      {
+        "id": "signals",
+        "label": "ep2e.ki.option.signalAnalysis",
+        "value": 10,
+        "appliesTo": [
+          "infosec",
+          "perceive",
+          "research"
+        ]
+      }
+    ]
   },
   "folder": "aH0mo0xpApB8HmNI",
   "_stats": {

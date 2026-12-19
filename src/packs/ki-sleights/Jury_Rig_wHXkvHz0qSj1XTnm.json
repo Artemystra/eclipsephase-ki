@@ -9,7 +9,7 @@
   "system": {
     "tags": [],
     "additionalSystems": {},
-    "description": "You nudge a machine into cooperating with whoever is working on it. While sustained, apply a +20 modifier to one Hardware Test on the target machine, or reduce the test's timeframe by half. This works whether you make the test yourself or someone else does - the machine helps the person doing the work.",
+    "description": "You give the target a deep understanding of machines. At times they even seem to lean towards the target and speak to it. While sustained, the target applies a +20 modifier to Hardware Tests.",
     "active": true,
     "displayCategory": "",
     "updated": "2.3",
@@ -18,7 +18,17 @@
     "strainFamily": "ki",
     "actionType": "task",
     "duration": "sustained",
-    "pushed": false
+    "pushed": false,
+    "rollOptions": [
+      {
+        "id": "juryRig",
+        "label": "ep2e.ki.option.juryRig",
+        "value": 20,
+        "appliesTo": [
+          "special"
+        ]
+      }
+    ]
   },
   "folder": "BdL8YvDVmJHwWscq",
   "_stats": {

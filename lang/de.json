@@ -167,7 +167,10 @@
       },
       "powerDrained": "{sleight}: {target} verliert {lost} Vigor.",
       "option": {
-        "kiAttacks": "Ki-Angriffen widerstehen"
+        "kiAttacks": "Ki-Angriffen widerstehen",
+        "staticBloom": "Static Bloom: Funkverbindung",
+        "juryRig": "Jury-Rig: Hardware-Probe",
+        "signalAnalysis": "Signal Analysis"
       },
       "spendRez": "x 1 Ki-Sleight",
       "rollInfection": "Ki-Infektion würfeln"

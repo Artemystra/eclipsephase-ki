@@ -18,7 +18,25 @@
     "strainFamily": "ki",
     "actionType": "complex",
     "duration": "sustained",
-    "pushed": false
+    "pushed": false,
+    "targetRule": "self",
+    "field": {
+      "active": true,
+      "radius": 10,
+      "unresisted": true
+    },
+    "affects": "both",
+    "rollOptions": [
+      {
+        "id": "wireless",
+        "label": "ep2e.ki.option.staticBloom",
+        "value": -30,
+        "appliesTo": [
+          "infosec",
+          "interface"
+        ]
+      }
+    ]
   },
   "folder": "BdL8YvDVmJHwWscq",
   "_stats": {

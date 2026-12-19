@@ -77,3 +77,9 @@ Hooks.once("eclipsephase.ready", ({ api }) => {
     }
   });
 });
+
+// The module's Quench batch, loaded only where Quench runs.
+Hooks.on("quenchReady", async quench => {
+  const { registerKiBatch } = await import("./tests/quench/sleights.js");
+  registerKiBatch(quench);
+});

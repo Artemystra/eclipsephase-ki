@@ -167,7 +167,10 @@
       },
       "powerDrained": "{sleight}：{target} 失去 {lost} 点活力。",
       "option": {
-        "kiAttacks": "抵抗气功攻击"
+        "kiAttacks": "抵抗气功攻击",
+        "staticBloom": "Static Bloom：无线连接",
+        "juryRig": "Jury-Rig：Hardware 检定",
+        "signalAnalysis": "Signal Analysis"
       },
       "spendRez": "x 1 气功异能",
       "rollInfection": "投掷气功感染"
