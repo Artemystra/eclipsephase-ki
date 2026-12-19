@@ -68,12 +68,14 @@ Hooks.once("eclipsephase.ready", ({ api }) => {
   api.registry.registerLandingRule("kiPowerDrain", {
     label: "ep2e.ki.landingRule.powerDrain",
     instant: true,
-    async onLand({ target, landing, result }) {
+    async onLand({ attack, target, landing, result }) {
       const { count, factor } = api.attacks.sleightPotency(landing, result);
       const vigor = Number(target.system?.pools?.vigor?.value) || 0;
       const lost = Math.min(vigor, count * factor);
       if (lost) await target.update({ "system.pools.vigor.value": vigor - lost });
-      await api.ui.postCard(target, { icon: "fa-battery-quarter", color: "--iconBlue", headline: game.i18n.format("ep2e.ki.powerDrained", { sleight: landing.name, target: target.name, lost }) });
+      const sleight = api.attacks.sleightMention(attack, target, landing.name);
+      const readers = [...new Set([...api.attacks.defenders(target), ...api.rolls.gmList()])];
+      await api.ui.postCard(target, { icon: "fa-battery-quarter", color: "--iconBlue", headline: game.i18n.format("ep2e.ki.powerDrained", { sleight, target: target.name, lost }) }, {}, readers);
     }
   });
 });

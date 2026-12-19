@@ -72,15 +72,26 @@ describe("who Ki reaches and what it drains", () => {
     expect(durationAptitude).toBe("som");
   });
 
-  test("Power Drain takes Vigor per its potency, never below zero", async () => {
+  test("Power Drain takes Vigor per its potency, never below zero, and tells the target's players and the GMs", async () => {
     loadModule();
     const update = jest.fn();
-    global.game = { ...(global.game ?? {}), i18n: { format: key => key } };
-    const api = { attacks: { sleightPotency: () => ({ count: 2, factor: 2 }) }, ui: { postCard: jest.fn() } };
+    global.game = { ...(global.game ?? {}), i18n: { format: (key, data) => `${key}|${data.sleight}` } };
+    const sleightMention = jest.fn(() => "<span>mention</span>");
+    const api = {
+      attacks: { sleightPotency: () => ({ count: 2, factor: 2 }), sleightMention, defenders: () => ["player", "gm"] },
+      rolls: { gmList: () => ["gm"] },
+      ui: { postCard: jest.fn() }
+    };
     Hooks.callAll("eclipsephase.ready", { api: { ...api, registry: { registerStrainFamily: () => {}, registerLandingRule: (id, definition) => { rules[id] = definition; } } } });
-    await rules.kiPowerDrain.onLand({ target: { name: "Bot", system: { pools: { vigor: { value: 3 } } }, update }, landing: { name: "Power Drain" }, result: 4 });
+    const target = { name: "Bot", system: { pools: { vigor: { value: 3 } } }, update };
+    const attack = { id: "a1", actorUuid: "Actor.async" };
+    await rules.kiPowerDrain.onLand({ attack, target, landing: { name: "Power Drain" }, result: 4 });
     expect(update).toHaveBeenCalledWith({ "system.pools.vigor.value": 0 });
+    expect(sleightMention).toHaveBeenCalledWith(attack, target, "Power Drain");
     expect(api.ui.postCard).toHaveBeenCalledTimes(1);
+    const [, card, , readers] = api.ui.postCard.mock.calls[0];
+    expect(card.headline).toBe("ep2e.ki.powerDrained|<span>mention</span>");
+    expect(readers).toEqual(["player", "gm"]);
   });
 });
 
